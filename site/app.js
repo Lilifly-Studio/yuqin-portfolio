@@ -11,6 +11,7 @@ function hlsLibrary(){
     document.head.append(script);
   });return library;
 }
+if('requestIdleCallback' in window)requestIdleCallback(()=>hlsLibrary().catch(()=>{}));else setTimeout(()=>hlsLibrary().catch(()=>{}),1500);
 function createPlayer(video,button,status,getEntry){
   let hls,loaded=false,version=0,quality='auto',stallTimer,retries=0,started=false;
   const toolbar=document.createElement('div');toolbar.className='player-options';
@@ -61,7 +62,7 @@ function createPlayer(video,button,status,getEntry){
           hls.on(Hls.Events.MANIFEST_PARSED,()=>{
             if(id!==version)return;loaded=true;video.play().catch(()=>{button.hidden=false;setStatus('已就绪，点击播放 / Ready. Press play.')});
           });
-          hls.loadSource(src);hls.attachMedia(video);return;
+          hls.loadSource(src);hls.attachMedia(video);video.play().catch(()=>{});return;
         }
         if(!video.canPlayType('application/vnd.apple.mpegurl'))throw Error('Unsupported player');
       }
