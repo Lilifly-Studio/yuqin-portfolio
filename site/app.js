@@ -109,6 +109,7 @@ document.querySelectorAll('[data-cinema]').forEach(cinema=>{
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.film===key)));
     if(!player)player=createPlayer(video,button,{set textContent(value){caption.querySelector('.status').textContent=value}},()=>entries[selected]);
   }
+  buttons.forEach(b=>{const badge=document.createElement('span');badge.className='film-video-badge';badge.textContent='▶ 视频 · 点击切换';b.prepend(badge)});
   buttons.forEach(b=>b.onclick=()=>{if(b.dataset.film!==selected)choose(b.dataset.film)});choose(selected);
 });
 const docVideo=document.getElementById('documentary-video'),docButton=document.getElementById('documentary-play');
